@@ -1,0 +1,203 @@
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #2c3e50;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: #34495e;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 90vw;
+  width: 100%;
+}
+
+.piano {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.key {
+  width: 70px;
+  height: 200px;
+  background: white;
+  border: 2px solid #bdc3c7;
+  border-radius: 0 0 8px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10px;
+  transition: all 0.1s ease;
+  position: relative;
+  user-select: none;
+}
+
+.key:hover {
+  background: #f8f9fa;
+  transform: translateY(-2px);
+}
+
+.key.active {
+  background: #3498db;
+  transform: translateY(2px);
+  box-shadow: inset 0 -4px 8px rgba(0,0,0,0.2);
+}
+
+.key-label {
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.note-label {
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.edit-btn {
+  background: #e74c3c;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 10px;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+
+.edit-btn:hover {
+  background: #c0392b;
+}
+
+.controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sequence-input {
+  padding: 10px 15px;
+  border: 2px solid #bdc3c7;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 250px;
+  text-transform: uppercase;
+  background: white;
+}
+
+.sequence-input:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+.play-btn {
+  padding: 10px 20px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.play-btn:hover:not(:disabled) {
+  background: #219a52;
+}
+
+.play-btn:disabled {
+  background: #95a5a6;
+  cursor: not-allowed;
+}
+
+.sequence-input:disabled {
+  background: #ecf0f1;
+  cursor: not-allowed;
+}
+
+.edit-input-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.edit-input {
+  padding: 10px;
+  border: 2px solid #3498db;
+  border-radius: 5px;
+  font-size: 16px;
+  width: 60px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.instructions {
+  text-align: center;
+  color: #ecf0f1;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.piano-title {
+  text-align: center;
+  color: white;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Адаптивность */
+@media (max-width: 1439px) and (min-width: 768px) {
+  .key {
+      width: 60px;
+      height: 180px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+      padding: 15px;
+  }
+
+  .key {
+      width: 45px;
+      height: 150px;
+  }
+
+  .controls {
+      flex-direction: column;
+  }
+
+  .sequence-input {
+      width: 200px;
+  }
+
+  .key-label {
+      font-size: 14px;
+  }
+
+  .note-label {
+      font-size: 10px;
+  }
+}
